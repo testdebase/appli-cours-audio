@@ -11,9 +11,10 @@ Ce dépôt (github.com/testdebase/appli-cours-audio) est un modèle en lecture s
 3. **Créer un dépôt à son nom** (par exemple `appli-cours-audio`), y envoyer tout le projet, **fichiers audio compris** : retirer `audio/` et `voix/` du `.gitignore`, sinon l'appli en ligne n'aura pas de son.
 4. **Se connecter à son compte Railway** (connecteur Railway de Claude s'il est activé, sinon l'outil Railway avec `railway login`).
 5. **Relier Railway à son dépôt GitHub** pour que chaque envoi sur GitHub remette l'appli en ligne tout seul. La première fois, Railway doit avoir accès à ses dépôts : lui faire ouvrir railway.com, New, onglet GitHub, **Configure GitHub App**, et autoriser le dépôt. Puis créer le service à partir du dépôt, générer un nom de domaine, et lui donner le lien `…up.railway.app`.
-6. Vérifier que le lien s'ouvre et que le son marche.
+6. Vérifier que les liens s'ouvrent et que le son marche.
+7. Donner au professeur **un lien par chapitre** (`https://…up.railway.app/chapitre11.html`, `…/chapitre12.html`…) et le lien du sommaire (`https://…up.railway.app/`).
 
-Ensuite, pour chaque nouveau chapitre ou correction : faire le travail, le montrer en local, puis l'enregistrer sur son GitHub (`git add`, `git commit`, `git push`). Railway remet l'appli en ligne tout seul, le lien ne change pas.
+Ensuite, pour chaque nouveau chapitre ou correction : faire le travail, le montrer en local, puis l'enregistrer sur son GitHub (`git add`, `git commit`, `git push`). Railway remet l'appli en ligne tout seul. Attendre que le déploiement soit fini, vérifier la page, puis donner au professeur le lien direct du nouveau chapitre.
 
 ## Le modèle à suivre
 
