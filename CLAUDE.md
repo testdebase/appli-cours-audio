@@ -40,7 +40,12 @@ Ouvrir l'appli en local et la faire essayer au professeur avant toute mise en li
 
 ## Mise en ligne
 
-L'appli est un site statique servi par Caddy (`Dockerfile`, `Caddyfile`). On copie `index.html`, `audio/` et `voix/` à côté de ces deux fichiers, puis on déploie sur Railway (`railway up`, ou en reliant ce dépôt GitHub à un service Railway). Railway donne un lien `…up.railway.app` à envoyer à l'élève.
+L'appli est un site statique servi par Caddy (`Dockerfile`, `Caddyfile`). La page principale doit s'appeler `index.html`, avec les dossiers `audio/` et `voix/` à côté.
+
+Attention : déposer les fichiers sur GitHub ne met rien en ligne. Deux façons de faire :
+
+1. **Depuis l'ordinateur (la plus simple, utilisée pour le chapitre 11)** : se connecter à Railway (connecteur Railway de Claude, ou `railway login` avec l'outil Railway), puis `railway up` dans un dossier qui contient `Dockerfile`, `Caddyfile`, `index.html`, `audio/` et `voix/`. Après chaque correction, refaire `railway up`. Le lien `…up.railway.app` ne change pas.
+2. **Mise à jour automatique** : le professeur crée son propre dépôt GitHub (celui-ci n'est qu'un modèle en lecture). Il faut alors y mettre aussi `audio/` et `voix/` (les retirer du `.gitignore`), puis sur railway.com : New, onglet GitHub, Configure GitHub App, choisir le dépôt, Deploy. Ensuite chaque `git push` remet l'appli en ligne.
 
 ## Objectif suivant
 
