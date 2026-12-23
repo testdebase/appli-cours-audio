@@ -2,6 +2,19 @@
 
 Ce dépôt sert à transformer les chapitres d'un cours de mathématiques de MP2I en appli web écoutable, pour un élève qui travaille surtout à l'oreille et au clavier.
 
+## Première fois : installer le projet chez le professeur
+
+Ce dépôt (github.com/testdebase/appli-cours-audio) est un modèle en lecture seule. Le professeur ne peut pas écrire dedans. Quand il demande de « mettre en place le projet », faire dans l'ordre, en lui expliquant chaque fenêtre à valider :
+
+1. **Copier le modèle** dans le dossier de travail (`git clone`), puis couper le lien avec ce dépôt (`git remote remove origin`).
+2. **Se connecter à son compte GitHub** (`gh auth login`, connexion par le navigateur : il recopie un code et clique sur Authorize). Si `gh` ou `git` manquent, les installer ou lui dire quoi cliquer.
+3. **Créer un dépôt à son nom** (par exemple `appli-cours-audio`), y envoyer tout le projet, **fichiers audio compris** : retirer `audio/` et `voix/` du `.gitignore`, sinon l'appli en ligne n'aura pas de son.
+4. **Se connecter à son compte Railway** (connecteur Railway de Claude s'il est activé, sinon l'outil Railway avec `railway login`).
+5. **Relier Railway à son dépôt GitHub** pour que chaque envoi sur GitHub remette l'appli en ligne tout seul. La première fois, Railway doit avoir accès à ses dépôts : lui faire ouvrir railway.com, New, onglet GitHub, **Configure GitHub App**, et autoriser le dépôt. Puis créer le service à partir du dépôt, générer un nom de domaine, et lui donner le lien `…up.railway.app`.
+6. Vérifier que le lien s'ouvre et que le son marche.
+
+Ensuite, pour chaque nouveau chapitre ou correction : faire le travail, le montrer en local, puis l'enregistrer sur son GitHub (`git add`, `git commit`, `git push`). Railway remet l'appli en ligne tout seul, le lien ne change pas.
+
 ## Le modèle à suivre
 
 `chapitre11.html` est l'appli du chapitre 11, déjà validée par l'élève. Chaque nouveau chapitre doit reprendre exactement la même structure, le même style et les mêmes raccourcis clavier :
@@ -32,7 +45,7 @@ Voix : `fr-FR-HenriNeural` de l'outil gratuit `edge-tts`, ralentie de 12 % (voir
 3. `python gen_blocs.py` : un mp3 par bloc dans `voix/`.
 4. `python gen_henri.py` : les longues pistes dans `audio/` (utilise `afconvert`, présent sur Mac ; sur Windows, utiliser `ffmpeg` à la place).
 
-Les dossiers `audio/` et `voix/` sont générés : ils ne sont pas dans le dépôt.
+Les dossiers `audio/` et `voix/` sont générés. Ils ne sont pas dans ce modèle, pour qu'il reste léger : il faut regénérer l'audio du chapitre 11 avec ces scripts, puis l'envoyer dans le dépôt du professeur.
 
 ## Toujours montrer avant de publier
 
@@ -40,12 +53,9 @@ Ouvrir l'appli en local et la faire essayer au professeur avant toute mise en li
 
 ## Mise en ligne
 
-L'appli est un site statique servi par Caddy (`Dockerfile`, `Caddyfile`). La page principale doit s'appeler `index.html`, avec les dossiers `audio/` et `voix/` à côté.
+L'appli est un site statique servi par Caddy (`Dockerfile`, `Caddyfile`). Railway construit le `Dockerfile` à la racine du dépôt. La page d'accueil doit s'appeler `index.html` : un sommaire qui mène à chaque chapitre (`chapitre11.html`, `chapitre12.html`…), avec les dossiers audio à côté.
 
-Attention : déposer les fichiers sur GitHub ne met rien en ligne. Deux façons de faire :
-
-1. **Depuis l'ordinateur (la plus simple, utilisée pour le chapitre 11)** : se connecter à Railway (connecteur Railway de Claude, ou `railway login` avec l'outil Railway), puis `railway up` dans un dossier qui contient `Dockerfile`, `Caddyfile`, `index.html`, `audio/` et `voix/`. Après chaque correction, refaire `railway up`. Le lien `…up.railway.app` ne change pas.
-2. **Mise à jour automatique** : le professeur crée son propre dépôt GitHub (celui-ci n'est qu'un modèle en lecture). Il faut alors y mettre aussi `audio/` et `voix/` (les retirer du `.gitignore`), puis sur railway.com : New, onglet GitHub, Configure GitHub App, choisir le dépôt, Deploy. Ensuite chaque `git push` remet l'appli en ligne.
+Déposer sur GitHub ne met en ligne que si le dépôt est relié à un service Railway (étape 5 ci-dessus). Pour vérifier : le service Railway doit avoir le dépôt GitHub comme source.
 
 ## Objectif suivant
 
