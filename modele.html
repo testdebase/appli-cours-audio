@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 11 - Structures algébriques - version audio</title>
+<meta name="claude:search" content="Cours de mathématiques sur les structures algébriques (groupes, anneaux, corps) adapté à l'écoute. On écoute le cours passage par passage, on répond à un quiz au clavier et on travaille des exercices avec indices. Page sobre, gros caractères, mode fort contraste.">
+<style>
+:root{--fond:#ffffff;--texte:#111111;--accent:#0b4fa8;--carte:#f2f5fa;--bord:#c8d2e0;--ok:#0a6b2b;--ko:#a3000b;--focus:#ffbf00;font-size:22px}
+body.contraste{--fond:#000000;--texte:#ffff66;--accent:#66ccff;--carte:#111111;--bord:#ffff66;--ok:#66ff99;--ko:#ff8080}
+body.grand{font-size:30px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+a{color:var(--accent)}
+.saut{position:absolute;left:-9999px}.saut:focus{left:1rem;top:1rem;background:var(--focus);color:#000;padding:.5rem;z-index:10}
+header{padding:1rem 1.2rem;border-bottom:3px solid var(--bord)}
+h1{font-size:1.4rem;margin:0 0 .6rem}
+nav[aria-label="Menu"] button,.barre button,.choix button,.actions button{font-size:1rem;padding:.55rem .9rem;margin:.25rem .3rem .25rem 0;border:3px solid var(--accent);background:var(--fond);color:var(--texte);border-radius:.5rem;cursor:pointer}
+button[aria-pressed="true"],nav button[aria-current="page"]{background:var(--accent);color:var(--fond)}
+button:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible{outline:5px solid var(--focus);outline-offset:3px}
+main{padding:1rem 1.2rem;max-width:60rem}
+.barre{position:sticky;top:0;background:var(--fond);padding:.5rem 0;border-bottom:2px solid var(--bord);z-index:5}
+h2{font-size:1.25rem;margin:1.6rem 0 .6rem}
+.bloc{background:var(--carte);border:2px solid var(--bord);border-radius:.6rem;padding:.7rem 1rem;margin:.7rem 0}
+.bloc.actif{border:5px solid var(--focus)}
+.bloc h3{font-size:1rem;margin:0 0 .3rem;color:var(--accent)}
+.bloc p{margin:.2rem 0}
+button.reecoute{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.reponse{border-left:6px solid var(--ok);padding-left:.7rem;margin-top:.5rem}
+fieldset{border:2px solid var(--bord);border-radius:.6rem;padding:1rem;margin:1rem 0}
+legend{font-weight:bold;padding:0 .4rem}
+label{display:block;padding:.4rem;margin:.3rem 0;border:2px solid var(--bord);border-radius:.4rem;cursor:pointer}
+input[type=radio]{width:1.2em;height:1.2em;margin-right:.6rem;vertical-align:middle}
+.ok{color:var(--ok);font-weight:bold}.ko{color:var(--ko);font-weight:bold}
+#annonce{position:absolute;left:-9999px}
+.cache{display:none}
+kbd{border:2px solid var(--bord);border-radius:.3rem;padding:0 .3rem;font-family:inherit}
+audio{width:100%;margin:.3rem 0 1rem}
+select{font-size:1rem;padding:.3rem}
+.tete{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.tete h1{margin:0}
+button.aide{font-size:1rem;padding:.6rem 1rem;border:3px solid var(--accent);background:var(--accent);color:var(--fond);border-radius:.5rem;cursor:pointer;font-weight:bold}
+#bandeau{margin:.6rem 0;font-size:.85rem;opacity:.85}
+button.principal{background:var(--accent);color:var(--fond);font-weight:bold}
+nav[aria-label="Menu"]{display:flex;flex-wrap:wrap;gap:.3rem}
+.actions{display:flex;flex-wrap:wrap;gap:.3rem}
+@media (max-width:700px){
+ :root{font-size:19px}
+ header{padding:.8rem}
+ main{padding:.8rem;padding-bottom:9rem}
+ nav[aria-label="Menu"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ nav[aria-label="Menu"] button{margin:0;min-height:48px}
+ .barre{position:fixed;top:auto;bottom:0;left:0;right:0;padding:.5rem;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem;border-top:3px solid var(--bord);border-bottom:0;box-shadow:0 -4px 12px rgba(0,0,0,.12)}
+ .barre button{margin:0;min-height:52px;padding:.3rem;grid-column:span 2}
+ .barre #b-rep,.barre #b-sect{grid-column:span 3}
+ .barre label{display:none!important}
+ nav[aria-label="Menu"] button:last-child{grid-column:1/-1}
+ .actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .actions button{margin:0;min-height:52px}
+ select{max-width:100%}
+}
+button.haut{position:fixed;right:1rem;bottom:1rem;z-index:20;font:inherit;font-weight:bold;padding:.7rem 1.1rem;border-radius:2rem;border:3px solid var(--accent);background:var(--fond);color:var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
+@media (max-width:700px){body[data-vue="cours"] button.haut{bottom:8.6rem}body:not([data-vue="cours"]) main{padding-bottom:5rem}}
+</style>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header>
+ <div class="tete"><h1>Chapitre 11 : structures algébriques</h1><button id="b-aide" class="aide">Écouter l'aide</button></div>
+ <p id="bandeau">Sur ordinateur, appuie sur n'importe quelle touche pour entendre comment ça marche. Sur téléphone, touche « Écouter l'aide ».</p>
+ <nav aria-label="Menu">
+  <button data-vue="cours" aria-current="page">Cours</button>
+  <button data-vue="quiz">Quiz</button>
+  <button data-vue="td">Exercices du TD</button>
+  <button data-vue="audio">Pistes audio</button>
+  <button data-vue="aide">Aide et réglages</button>
+ </nav>
+</header>
+<div id="annonce" role="status" aria-live="polite"></div>
+<main id="contenu" tabindex="-1">
+
+<section id="vue-cours" aria-labelledby="t-cours">
+ <h2 id="t-cours" class="saut">Cours</h2>
+ <div class="barre" role="toolbar" aria-label="Lecture du cours">
+  <button id="b-prec">Précédent</button>
+  <button id="b-lire" class="principal">Lire</button>
+  <button id="b-suiv">Suivant</button>
+  <button id="b-rep">Réponse</button>
+  <button id="b-sect">Partie suivante</button>
+  <label style="display:inline;border:0;padding:0">Partie :
+   <select id="choix-section"></select></label>
+ </div>
+ <div id="cours"></div>
+</section>
+
+<section id="vue-quiz" class="cache" aria-labelledby="t-quiz">
+ <h2 id="t-quiz">Quiz : <span id="quiz-num"></span></h2>
+ <p id="quiz-score"></p>
+ <form id="quiz-form">
+  <fieldset><legend id="quiz-q"></legend><div id="quiz-choix"></div></fieldset>
+  <div class="actions">
+   <button type="submit">Valider</button>
+   <button type="button" id="quiz-relire">Relire la question</button>
+   <button type="button" id="quiz-suiv">Question suivante</button>
+  </div>
+ </form>
+ <p id="quiz-retour" aria-live="assertive"></p>
+</section>
+
+<section id="vue-td" class="cache" aria-labelledby="t-td">
+ <h2 id="t-td">Exercices du TD</h2>
+ <label style="border:0;padding:0">Exercice : <select id="td-choix"></select></label>
+ <div class="bloc"><h3 id="td-titre"></h3><p id="td-enonce"></p></div>
+ <div class="actions">
+  <button id="td-lire">Lire l'énoncé</button>
+  <button id="td-indice">Indice suivant</button>
+  <button id="td-sol">Voir la solution</button>
+  <button id="td-rep">Répéter</button>
+  <button id="td-suiv">Exercice suivant</button>
+ </div>
+ <div id="td-aides" aria-live="polite"></div>
+</section>
+
+<section id="vue-audio" class="cache" aria-labelledby="t-audio">
+ <h2 id="t-audio">Pistes audio du cours</h2>
+ <p>Une piste par partie. Elles marchent aussi sans Internet, et on peut les copier sur un téléphone.</p>
+ <div id="pistes"></div>
+</section>
+
+<section id="vue-aide" class="cache" aria-labelledby="t-aide">
+ <h2 id="t-aide">Aide et réglages</h2>
+ <div class="actions">
+  <button id="r-grand" aria-pressed="false">Très gros caractères</button>
+  <button id="r-contraste" aria-pressed="false">Fort contraste, jaune sur noir</button>
+ </div>
+ <p><label style="display:inline;border:0;padding:0">Vitesse de lecture : <select id="r-vitesse">
+  <option value="0.8">Lente</option><option value="1" selected>Normale</option><option value="1.2">Rapide</option><option value="1.45">Très rapide</option></select></label></p>
+ <p>Tout est lu par une voix enregistrée, Henri. On peut régler sa vitesse ci-dessus.</p>
+ <h3>Partout</h3>
+ <ul>
+  <li><kbd>H</kbd> : l'aide, lue à voix haute.</li>
+  <li><kbd>M</kbd> ou le bouton « Menu » : revenir au menu, en haut.</li>
+  <li><kbd>P</kbd> : répéter le dernier passage entendu.</li>
+  <li><kbd>Espace</kbd> : pause ou reprise.</li>
+  <li><kbd>C</kbd> cours, <kbd>Q</kbd> quiz, <kbd>T</kbd> exercices du TD, <kbd>A</kbd> pistes audio.</li>
+  <li><kbd>+</kbd> et <kbd>-</kbd> : plus vite ou plus lentement.</li>
+ </ul>
+ <h3>Dans le cours</h3>
+ <ul><li><kbd>J</kbd> suivant, <kbd>K</kbd> précédent, <kbd>L</kbd> partie suivante, <kbd>R</kbd> réponse d'une question.</li></ul>
+ <h3>Dans le quiz</h3>
+ <ul><li><kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd> pour choisir, <kbd>Entrée</kbd> pour valider, <kbd>N</kbd> question suivante.</li></ul>
+ <h3>Dans les exercices</h3>
+ <ul><li><kbd>E</kbd> énoncé, <kbd>I</kbd> indice suivant, <kbd>S</kbd> solution, <kbd>N</kbd> exercice suivant. Les indices déjà entendus restent dans la page : on y va avec Tab et on appuie sur Entrée pour les réécouter.</li></ul>
+ <p>Avec un lecteur d'écran comme VoiceOver ou NVDA, tout le texte est lisible directement, titre par titre. Dans ce cas, on peut couper la lecture par l'application pour éviter deux voix en même temps.</p>
+ <p>La position dans le cours et le score du quiz sont gardés sur cet ordinateur.</p>
+</section>
+</main>
+<button id="b-menu" class="haut" aria-label="Revenir au menu en haut">↑ Menu</button>
+
+<script>/*CONTENU*/</script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const annonce=t=>{const a=$("#annonce");a.textContent="";setTimeout(()=>a.textContent=t,50)};
+const etat=Object.assign({sec:0,bloc:0,voix:true,vitesse:1,grand:false,contraste:false,quiz:0,score:0,repondu:0,nomVoix:""},JSON.parse(localStorage.getItem("ch11")||"{}"));
+const sauver=()=>localStorage.setItem("ch11",JSON.stringify(etat));
+
+// ---------- Voix ----------
+let voixFr=null,enLecture=false;
+function chargerVoix(){
+ const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith("fr"));
+ const sel=$("#r-voixliste");sel.innerHTML="";
+ vs.forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=v.name+" ("+v.lang+")";sel.appendChild(o)});
+ voixFr=vs.find(v=>v.name===etat.nomVoix)||vs.find(v=>v.lang==="fr-FR"&&/Thomas|Amélie|Audrey|Google|Microsoft/.test(v.name))||vs.find(v=>v.lang==="fr-FR")||vs[0]||null;
+ if(voixFr)sel.value=voixFr.name;
+}
+
+function dire(t,fin){annonce(t);if(fin)fin()}
+let lecteur=null,dernier=null;
+function jouer(src,t,fin){
+ dernier={src,t};
+ if(!etat.voix){annonce(t);return}
+ stop();lecteur=new Audio(src);lecteur.playbackRate=etat.vitesse;
+ lecteur.onended=()=>{enLecture=false;majLire();if(fin)fin()};
+ lecteur.onerror=()=>{lecteur=null;enLecture=false;majLire();annonce(t)};
+ enLecture=true;majLire();lecteur.play().catch(()=>{lecteur=null;enLecture=false;majLire();annonce(t)});
+}
+function stop(){if(lecteur){lecteur.pause();lecteur=null}if("speechSynthesis" in window)speechSynthesis.cancel();enLecture=false;majLire()}
+function majLire(){$("#b-lire").textContent=enLecture?"Pause":"Lire"}
+
+// ---------- Cours ----------
+const NOMS={def:"Définition",prop:"Proposition",preuve:"Preuve",rem:"Remarque",ex:"Exemples",garde:"Mise en garde",methode:"Méthode",question:"Question du cours",exo:"Exercice"};
+function construireCours(){
+ const c=$("#cours"),sel=$("#choix-section");
+ COURS.forEach((s,i)=>{
+  const o=document.createElement("option");o.value=i;o.textContent=s.titre;sel.appendChild(o);
+  const h=document.createElement("h2");h.id="s"+i;h.textContent=s.titre;c.appendChild(h);
+  s.blocs.forEach((b,j)=>{
+   const d=document.createElement("article");d.className="bloc";d.tabIndex=0;d.id="b"+i+"-"+j;
+   d.setAttribute("aria-label",(b.titre||NOMS[b.type])+", partie "+s.titre);
+   d.innerHTML="<h3></h3><p></p>";d.querySelector("h3").textContent=b.titre||NOMS[b.type];d.querySelector("p").textContent=b.texte;
+   if(b.type==="question"){const r=document.createElement("p");r.className="reponse cache";r.textContent="Réponse : "+b.reponse;d.appendChild(r)}
+   d.addEventListener("click",()=>{aller(i,j);lireBloc()});
+   d.addEventListener("focus",()=>{etat.sec=i;etat.bloc=j;marquer();sauver()});
+   c.appendChild(d);
+  });
+ });
+}
+const blocCourant=()=>COURS[etat.sec].blocs[etat.bloc];
+const elCourant=()=>document.getElementById("b"+etat.sec+"-"+etat.bloc);
+function marquer(){document.querySelectorAll(".bloc.actif").forEach(e=>e.classList.remove("actif"));const e=elCourant();if(e)e.classList.add("actif");$("#choix-section").value=etat.sec;$("#b-rep").disabled=blocCourant().type!=="question"}
+function aller(s,b,focus){etat.sec=s;etat.bloc=b;sauver();marquer();const e=elCourant();e.scrollIntoView({block:"center",behavior:"smooth"});if(focus)e.focus({preventScroll:true})}
+function lireBloc(){const b=blocCourant();let t=(b.titre||NOMS[b.type])+". "+b.texte;if(b.type==="question")t+=" Réfléchis, puis appuie sur Réponse, ou sur la touche R.";jouer("voix/c"+etat.sec+"-"+etat.bloc+".mp3",t)}
+function suivant(){let s=etat.sec,b=etat.bloc+1;if(b>=COURS[s].blocs.length){if(s+1>=COURS.length){jouer("voix/fin-cours.mp3","C'est la fin du cours. Bravo ! Tu peux passer au quiz.");return}s++;b=0;annonce("Nouvelle partie : "+COURS[s].titre)}aller(s,b,true);lireBloc()}
+function precedent(){let s=etat.sec,b=etat.bloc-1;if(b<0){if(s===0)return;s--;b=COURS[s].blocs.length-1}aller(s,b,true);lireBloc()}
+function partieSuivante(){if(etat.sec+1<COURS.length){aller(etat.sec+1,0,true);lireBloc()}}
+function reponse(){const b=blocCourant();if(b.type!=="question")return;elCourant().querySelector(".reponse").classList.remove("cache");jouer("voix/r"+etat.sec+"-"+etat.bloc+".mp3","Réponse : "+b.reponse)}
+$("#b-lire").onclick=()=>{enLecture?stop():lireBloc()};
+$("#b-suiv").onclick=suivant;$("#b-prec").onclick=precedent;$("#b-rep").onclick=reponse;$("#b-sect").onclick=partieSuivante;
+$("#choix-section").onchange=e=>{aller(+e.target.value,0,true);lireBloc()};
+
+// ---------- Quiz ----------
+function afficherQuiz(lire){
+ const q=QUIZ[etat.quiz];$("#quiz-num").textContent="question "+(etat.quiz+1)+" sur "+QUIZ.length;
+ $("#quiz-q").textContent=q.q;$("#quiz-retour").textContent="";
+ $("#quiz-score").textContent="Score : "+etat.score+" bonnes réponses sur "+etat.repondu+".";
+ const c=$("#quiz-choix");c.innerHTML="";
+ q.choix.forEach((t,i)=>{const l=document.createElement("label");l.innerHTML='<input type="radio" name="r" value="'+i+'"><span></span>';l.querySelector("span").textContent=(i+1)+". "+t;c.appendChild(l)});
+ if(lire)lireQuestion();
+}
+function lireQuestion(){const q=QUIZ[etat.quiz];jouer("voix/qz"+etat.quiz+".mp3","Question "+(etat.quiz+1)+". "+q.q+" "+q.choix.map((t,i)=>"Réponse "+(i+1)+" : "+t+".").join(" "))}
+$("#quiz-form").onsubmit=e=>{
+ e.preventDefault();const r=document.querySelector('input[name="r"]:checked');
+ if(!r){jouer("voix/choisis.mp3","Choisis d'abord une réponse, avec les touches 1, 2 ou 3.");return}
+ const q=QUIZ[etat.quiz],bon=+r.value===q.bonne;etat.repondu++;if(bon)etat.score++;sauver();
+ const t=(bon?"Bonne réponse ! ":"Pas tout à fait. La bonne réponse était la "+(q.bonne+1)+" : "+q.choix[q.bonne]+". ")+q.expl;
+ const p=$("#quiz-retour");p.className=bon?"ok":"ko";p.textContent=t;
+ $("#quiz-score").textContent="Score : "+etat.score+" bonnes réponses sur "+etat.repondu+".";
+ jouer("voix/"+(bon?"ok":"ko")+etat.quiz+".mp3",t+" Appuie sur Question suivante pour continuer.");
+};
+$("#quiz-relire").onclick=lireQuestion;
+$("#quiz-suiv").onclick=()=>{etat.quiz=(etat.quiz+1)%QUIZ.length;if(etat.quiz===0){jouer("voix/fin-quiz.mp3","Tu as fini le quiz, avec "+etat.score+" bonnes réponses sur "+etat.repondu+". On recommence.");etat.score=0;etat.repondu=0}sauver();afficherQuiz(etat.quiz!==0);$("#quiz-q").focus&&$("#quiz-choix input")&&$("#quiz-choix input").focus()};
+
+// ---------- TD ----------
+let tdIndice=0;
+function afficherTD(lire){
+ const x=TD[+$("#td-choix").value];tdIndice=0;$("#td-titre").textContent=x.titre;$("#td-enonce").textContent=x.enonce;$("#td-aides").innerHTML="";
+ $("#td-indice").textContent="Indice 1 sur "+x.indices.length;$("#td-indice").disabled=false;
+ if(lire)jouer("voix/td"+$("#td-choix").value+"-e.mp3",x.titre+". "+x.enonce);
+}
+TD.forEach((x,i)=>{const o=document.createElement("option");o.value=i;o.textContent=x.titre;$("#td-choix").appendChild(o)});
+$("#td-choix").onchange=()=>afficherTD(true);
+$("#td-lire").onclick=()=>{const x=TD[+$("#td-choix").value];jouer("voix/td"+$("#td-choix").value+"-e.mp3",x.titre+". "+x.enonce)};
+$("#td-indice").onclick=()=>{const x=TD[+$("#td-choix").value];if(tdIndice>=x.indices.length)return;
+ const t="Indice "+(tdIndice+1)+" : "+x.indices[tdIndice];const src="voix/td"+$("#td-choix").value+"-i"+tdIndice+".mp3";ajouterAide(t,src,"bloc");jouer(src,t);tdIndice++;
+ if(tdIndice>=x.indices.length){$("#td-indice").textContent="Plus d'indice";$("#td-indice").disabled=true}else $("#td-indice").textContent="Indice "+(tdIndice+1)+" sur "+x.indices.length};
+$("#td-sol").onclick=()=>{const x=TD[+$("#td-choix").value];const src="voix/td"+$("#td-choix").value+"-s.mp3";if(!$("#td-aides .reponse"))ajouterAide("Solution : "+x.solution,src,"bloc reponse");jouer(src,"Solution. "+x.solution)};
+function ajouterAide(t,src,cl){const b=document.createElement("button");b.type="button";b.className=cl+" reecoute";b.textContent=t;b.setAttribute("aria-label",t+". Appuie sur Entrée pour réécouter.");b.onclick=()=>jouer(src,t);$("#td-aides").appendChild(b)}
+function menu(){window.scrollTo({top:0,behavior:"smooth"});const b=document.querySelector("nav button[aria-current]")||document.querySelector("nav button");b.focus({preventScroll:true});jouer("voix/menu.mp3","Menu")}
+$("#b-menu").onclick=menu;
+$("#td-rep").onclick=()=>{if(dernier)jouer(dernier.src,dernier.t)};
+$("#td-suiv").onclick=()=>exerciceSuivant();
+function exerciceSuivant(){const s=$("#td-choix");s.value=(+s.value+1)%TD.length;afficherTD(true)}
+
+// ---------- Pistes ----------
+COURS.forEach((s,i)=>{const d=document.createElement("div");const n=String(i).padStart(2,"0");
+ d.innerHTML='<h3></h3><audio controls preload="none" src="audio/piste_'+n+'.mp4"></audio>';d.querySelector("h3").textContent="Piste "+(i+1)+" : "+s.titre;$("#pistes").appendChild(d)});
+
+// ---------- Menu et réglages ----------
+function vue(v){document.querySelectorAll("main>section").forEach(s=>s.classList.add("cache"));$("#vue-"+v).classList.remove("cache");
+ document.querySelectorAll("nav button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.vue===v));
+ document.querySelectorAll("nav button[aria-current]").forEach(b=>b.setAttribute("aria-current","page"));
+ stop();etat.vue=v;sauver();document.body.dataset.vue=v;
+ if(v==="quiz"){afficherQuiz(true)}else if(v==="td"){afficherTD(false);$("#td-titre").setAttribute("tabindex","-1");$("#td-titre").focus();jouer("voix/td"+$("#td-choix").value+"-e.mp3",TD[+$("#td-choix").value].enonce)}else if(v==="cours"){aller(etat.sec,etat.bloc,true);if(etat.accueil)lireBloc()}else{const h=$("#vue-"+v+" h2");h.tabIndex=-1;h.focus();if(v==="audio")jouer("voix/aide-audio.mp3","Pistes audio.")}}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>vue(b.dataset.vue));
+function appliquer(){document.body.classList.toggle("grand",etat.grand);document.body.classList.toggle("contraste",etat.contraste);
+ $("#r-grand").setAttribute("aria-pressed",etat.grand);$("#r-contraste").setAttribute("aria-pressed",etat.contraste);$("#r-vitesse").value=String(etat.vitesse);sauver()}
+$("#r-grand").onclick=()=>{etat.grand=!etat.grand;appliquer()};
+$("#r-contraste").onclick=()=>{etat.contraste=!etat.contraste;appliquer()};
+$("#r-vitesse").onchange=e=>{etat.vitesse=+e.target.value;appliquer();if(lecteur)lecteur.playbackRate=etat.vitesse;annonce("Vitesse réglée.")};
+
+const AIDE={cours:"aide-cours",quiz:"aide-quiz",td:"aide-td",audio:"aide-audio",aide:"aide-cours"};
+function vueActive(){return etat.vue||"cours"}
+const tactile=matchMedia("(pointer:coarse)").matches;
+function aide(){jouer("voix/"+(tactile?"aide-tel":AIDE[vueActive()])+".mp3","Aide")}
+$("#b-aide").onclick=()=>{etat.accueil=true;sauver();aide()};
+function pauseReprise(){if(lecteur&&!lecteur.ended){if(lecteur.paused){lecteur.play();enLecture=true}else{lecteur.pause();enLecture=false}majLire();return true}return false}
+document.addEventListener("keydown",e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;const tag=(e.target.tagName||"").toLowerCase();if(tag==="select"||tag==="audio")return;
+ const k=e.key.toLowerCase(),v=vueActive();
+ if(!etat.accueil){etat.accueil=true;sauver();if(k!=="h"){e.preventDefault();jouer("voix/bienvenue.mp3","Bienvenue. Appuie sur H pour l'aide.");return}}
+ if(k==="h"){e.preventDefault();aide();return}
+ if(k==="m"){e.preventDefault();menu();return}
+ if(k==="p"){e.preventDefault();if(dernier)jouer(dernier.src,dernier.t);return}
+ if(e.key==="+"){etat.vitesse=Math.min(2,+(etat.vitesse+0.15).toFixed(2));sauver();if(lecteur)lecteur.playbackRate=etat.vitesse;annonce("Plus rapide");return}
+ if(e.key==="-"){etat.vitesse=Math.max(0.5,+(etat.vitesse-0.15).toFixed(2));sauver();if(lecteur)lecteur.playbackRate=etat.vitesse;annonce("Plus lent");return}
+ const vues={c:"cours",q:"quiz",t:"td",a:"audio"};
+ if(vues[k]&&vues[k]!==v){e.preventDefault();vue(vues[k]);return}
+ if(e.key===" "&&tag!=="button"&&tag!=="input"){e.preventDefault();if(!pauseReprise()){if(v==="cours")lireBloc();else if(dernier)jouer(dernier.src,dernier.t)}return}
+ if(v==="cours"){
+  if(k==="j"){e.preventDefault();suivant()}else if(k==="k"){e.preventDefault();precedent()}
+  else if(k==="l"){e.preventDefault();partieSuivante()}else if(k==="r"){e.preventDefault();reponse()}
+ }else if(v==="quiz"){
+  if(/^[1-3]$/.test(e.key)){const i=$('#quiz-choix input[value="'+(+e.key-1)+'"]');if(i){i.checked=true;i.focus();jouer("voix/ch"+etat.quiz+"-"+(+e.key-1)+".mp3","Réponse "+e.key+" : "+QUIZ[etat.quiz].choix[+e.key-1])}e.preventDefault()}
+  else if(e.key==="Enter"&&tag!=="button"){e.preventDefault();$("#quiz-form").requestSubmit()}
+  else if(k==="n"){e.preventDefault();$("#quiz-suiv").click()}
+ }else if(v==="td"){
+  if(k==="e"){e.preventDefault();$("#td-lire").click()}else if(k==="i"){e.preventDefault();if(!$("#td-indice").disabled)$("#td-indice").click();else jouer("voix/plus-indice.mp3","Il n'y a plus d'indice. Appuie sur S pour la solution.")}
+  else if(k==="s"){e.preventDefault();$("#td-sol").click()}else if(k==="n"){e.preventDefault();exerciceSuivant()}
+ }
+});
+
+etat.voix=true;construireCours();appliquer();vue(etat.vue&&etat.vue!=="aide"?etat.vue:"cours");marquer();
+</script>
+</body>
+</html>

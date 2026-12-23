@@ -1,0 +1,7 @@
+audio/
+voix/
+tmp_seg/
+.venv*/
+.DS_Store
+._*
+__pycache__/

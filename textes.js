@@ -1,0 +1,9 @@
+const fs=require("fs");const {COURS,TD,QUIZ}=new Function(fs.readFileSync("app/contenu.js","utf8")+";return {COURS,TD,QUIZ}")();
+const N={def:"Définition",prop:"Proposition",preuve:"Preuve",rem:"Remarque",ex:"Exemples",garde:"Mise en garde",methode:"Méthode",question:"Question du cours",exo:"Exercice"};
+const o=[];
+COURS.forEach((s,i)=>s.blocs.forEach((b,j)=>{let t=(b.titre||N[b.type])+". "+b.texte;if(b.type==="question"){t+=" Réfléchis, puis appuie sur Réponse, ou sur la touche R.";o.push(["r"+i+"-"+j,"Réponse : "+b.reponse])}o.push(["c"+i+"-"+j,t])}));
+TD.forEach((x,k)=>{o.push(["td"+k+"-e",x.titre+". "+x.enonce]);x.indices.forEach((t,n)=>o.push(["td"+k+"-i"+n,"Indice "+(n+1)+" : "+t]));o.push(["td"+k+"-s","Solution. "+x.solution])});
+o.push(["fin-cours","C'est la fin du cours. Bravo ! Tu peux passer au quiz."],["choisis","Choisis d'abord une réponse, avec les touches 1, 2 ou 3."],["fin-quiz","Tu as fini le quiz. Ton score est affiché à l'écran. On recommence depuis le début."]);
+QUIZ.forEach((q,i)=>{o.push(["qz"+i,"Question "+(i+1)+". "+q.q+" "+q.choix.map((t,n)=>"Réponse "+(n+1)+" : "+t+".").join(" ")]);q.choix.forEach((t,n)=>o.push(["ch"+i+"-"+n,"Réponse "+(n+1)+" : "+t]));o.push(["ok"+i,"Bonne réponse ! "+q.expl+" Appuie sur Question suivante pour continuer."]);o.push(["ko"+i,"Pas tout à fait. La bonne réponse était la "+(q.bonne+1)+" : "+q.choix[q.bonne]+". "+q.expl+" Appuie sur Question suivante pour continuer."])});
+const p=COURS.map((s,i)=>{const seg=[["Piste "+(i+1)+". "+s.titre+".",900]];s.blocs.forEach(b=>{if(b.type==="question"){seg.push([b.texte+" Réfléchis quelques secondes.",4000]);seg.push(["Réponse : "+b.reponse,1000])}else seg.push([(b.titre?b.titre+". ":"")+b.texte,1000])});return seg});
+fs.writeFileSync("blocs.json",JSON.stringify(o));fs.writeFileSync("segments.json",JSON.stringify(p));console.log(o.length,"fichiers")
